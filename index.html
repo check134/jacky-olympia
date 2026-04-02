@@ -3,239 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wu Jacky | Olympia CS Pro</title>
+    <title>Wu Jacky | LinkedIn Profile</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 领英官方原色 1:1 */
+        :root {
+            --li-blue: #0077b5;
+            --li-blue-light: #00a0dc;
+            --li-bg: #f3f6f8;
+            --li-card: #ffffff;
+            --li-border: #e6e9ec;
+            --li-text-main: #191919;
+            --li-text-sub: #666666;
+            --li-tag-bg: #eef3f8;
         }
 
         body {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            color: #fff;
-            min-height: 100vh;
+            background-color: var(--li-bg);
+            color: var(--li-text-main);
         }
 
-        /* 头部Banner */
-        .header {
-            background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
-            text-align: center;
-            padding: 60px 20px;
-            position: relative;
+        /* 顶部导航栏 1:1复刻 */
+        .navbar {
+            background: var(--li-card);
+            border-bottom: 1px solid var(--li-border);
+            height: 52px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-wrap {
+            max-width: 1128px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .nav-logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--li-blue);
+        }
+
+        /* 主容器 标准领英版心 */
+        .container {
+            max-width: 1128px;
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            padding: 0 20px;
+        }
+
+        /* 左侧个人主页卡片 1:1 */
+        .profile-card {
+            background: var(--li-card);
+            border-radius: 8px;
+            border: 1px solid var(--li-border);
             overflow: hidden;
         }
-
-        .header::before {
-            content: "";
+        .profile-cover {
+            height: 158px;
+            background: linear-gradient(135deg, var(--li-blue), var(--li-blue-light));
+            position: relative;
+        }
+        .avatar-box {
             position: absolute;
-            top: 0;
-            left: 0;
+            left: 20px;
+            bottom: -50px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: #fff;
+            overflow: hidden;
+        }
+        .avatar-box img {
             width: 100%;
             height: 100%;
-            background: url('') repeat;
-            opacity: 0.1;
-            z-index: 0;
+            object-fit: cover;
         }
 
-        .header h1 {
-            font-size: 56px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            text-shadow: 4px 4px 8px rgba(0,0,0,0.5);
-            position: relative;
-            z-index: 1;
+        .profile-info {
+            padding: 60px 20px 24px;
         }
-
-        .header p {
+        .name {
             font-size: 24px;
-            opacity: 0.95;
             font-weight: 600;
-            position: relative;
-            z-index: 1;
+            margin-bottom: 4px;
         }
-
-        /* 容器 */
-        .container {
-            max-width: 1200px;
-            margin: 50px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 30px;
+        .title {
+            font-size: 16px;
+            color: var(--li-text-main);
+            margin-bottom: 8px;
         }
-
-        /* 左侧头像卡片 */
-        .avatar-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .avatar-card img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 15px;
-            border: 4px solid #e94560;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-        }
-
-        .avatar-card h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            color: #ff6b6b;
-        }
-
-        .avatar-card .tag {
-            display: inline-block;
-            background: #0f3460;
-            padding: 8px 16px;
-            border-radius: 20px;
-            margin: 5px;
+        .location {
             font-size: 14px;
-            font-weight: 600;
+            color: var(--li-text-sub);
+            margin-bottom: 12px;
+        }
+        .contact-mail {
+            font-size:14px;
+            color:var(--li-blue);
+            margin-bottom:16px;
+        }
+        .contact-mail a{
+            color:var(--li-blue);
+            text-decoration:none;
         }
 
-        /* 右侧简历卡片 */
-        .resume-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .section {
-            margin-bottom: 40px;
-        }
-
-        .section h3 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            color: #ff6b6b;
-            border-bottom: 3px solid #e94560;
-            padding-bottom: 10px;
-        }
-
-        .section p {
-            font-size: 18px;
-            line-height: 1.8;
-            margin-bottom: 15px;
-            color: #f0f0f0;
-        }
-
-        .skill-list {
+        /* 领英标签样式 */
+        .tag-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 15px;
+            gap: 6px;
+        }
+        .tag {
+            background: var(--li-tag-bg);
+            color: var(--li-blue);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-weight: 500;
         }
 
+        /* 右侧内容模块 原版 */
+        .content-card {
+            background: var(--li-card);
+            border-radius: 8px;
+            border: 1px solid var(--li-border);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--li-border);
+        }
+
+        .item {
+            margin-bottom: 20px;
+        }
+        .item-h {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .item-sub {
+            font-size: 14px;
+            color: var(--li-text-sub);
+            margin-bottom: 6px;
+        }
+        .item-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--li-text-main);
+        }
+
+        /* 技能标签区 */
+        .skill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
         .skill-item {
-            background: linear-gradient(135deg, #e94560, #ff6b6b);
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 16px;
-            box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+            background: var(--li-tag-bg);
+            color: var(--li-text-main);
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--li-border);
         }
 
-        /* 底部 */
-        .footer {
+        /* 底部版权 */
+        footer {
+            max-width: 1128px;
+            margin: 40px auto;
             text-align: center;
-            padding: 40px 20px;
-            background: rgba(0,0,0,0.3);
-            margin-top: 50px;
+            font-size: 12px;
+            color: var(--li-text-sub);
+            padding: 0 20px;
         }
 
-        .footer p {
-            font-size: 16px;
-            opacity: 0.7;
-        }
-
-        /* 响应式适配 */
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            .header h1 {
-                font-size: 36px;
-            }
+        /* 手机适配 */
+        @media (max-width:768px) {
+            .container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- 头部Banner -->
-    <div class="header">
-        <h1>WU JACKY</h1>
-        <p>Olympia CS2 Pro | Trenbolone Scientific Researcher</p>
-    </div>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="nav-wrap">
+            <div class="nav-logo">in</div>
+            <div></div>
+        </div>
+    </nav>
 
-    <!-- 主体内容 -->
+    <!-- 主体 -->
     <div class="container">
-        <!-- 左侧头像卡片 -->
-        <div class="avatar-card">
-            <img src="sb.jpg" alt="Wu Jacky">
-            <h2>Wu Jacky</h2>
-            <div class="tag">Olympia Pro</div>
-            <div class="tag">CS2 Top Player</div>
-            <div class="tag">Trenbolone Scientist</div>
+        <!-- 左侧个人资料卡 -->
+        <div class="left">
+            <div class="profile-card">
+                <div class="profile-cover">
+                    <div class="avatar-box">
+                        <img src="sb.jpg" alt="Wu Jacky">
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="name">Wu Jacky</div>
+                    <div class="title">Olympia CS2 Pro | Trenbolone Scientific Researcher</div>
+                    <div class="location">Global · Remote</div>
+                    <!-- 新增联系邮箱 可点击跳转发邮件 -->
+                    <div class="contact-mail">📩 Contact me：<a href="mailto:35122019@qq.com">35122019@qq.com</a></div>
+                    <div class="tag-list">
+                        <span class="tag">Olympia Pro Bodybuilder</span>
+                        <span class="tag">CS2 Professional Player</span>
+                        <span class="tag">Research Specialist</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- 右侧简历卡片 -->
-        <div class="resume-card">
-            <!-- 个人简介 -->
-            <div class="section">
-                <h3>📋 Personal Profile</h3>
-                <p><strong>Name:</strong> Wu Jacky</p>
-                <p><strong>Title:</strong> Olympia CS Pro</p>
-                <p><strong>Position:</strong> Professional CS2 Player & Trenbolone Scientific Research Expert</p>
-                <p><strong>Motto:</strong> "Tren hard, Frag harder. No Tren, No Gain."</p>
-            </div>
-
-            <!-- 职业经历 -->
-            <div class="section">
-                <h3>🏆 Career Experience</h3>
-                <p><strong>Olympia Bodybuilding Pro</strong> | 2020 - Present</p>
-                <p>Multiple Olympia champion, world-class bodybuilding legend, master of trenbolone cycle optimization.</p>
-                <br>
-                <p><strong>CS2 Professional Player</strong> | 2022 - Present</p>
-                <p>Top 0.01% global rank, AWP god, clutch king, known for "Trenbolone Aim" 1v5 ace.</p>
-            </div>
-
-            <!-- 核心技能 -->
-            <div class="section">
-                <h3>💪 Core Skills</h3>
-                <div class="skill-list">
-                    <div class="skill-item">Trenbolone Scientific Research</div>
-                    <div class="skill-item">CS2 AWP Mastery</div>
-                    <div class="skill-item">Olympia Level Physique</div>
-                    <div class="skill-item">1v5 Clutch King</div>
-                    <div class="skill-item">Cycle Optimization</div>
-                    <div class="skill-item">Headshot Machine</div>
+        <!-- 右侧详情 -->
+        <div class="right">
+            <!-- 关于我 -->
+            <div class="content-card">
+                <h2 class="section-title">About</h2>
+                <div class="item-desc">
+                    Elite professional combining Olympia-level physique coaching & top-tier CS2 competitive gaming performance. Focused on independent scientific research around human physical & reaction enhancement.<br><br>
+                    Motto: Tren hard, Frag harder. No Tren, No Gain.
                 </div>
             </div>
 
-            <!-- 研究方向（搞笑玩梗版） -->
-            <div class="section">
-                <h3>🔬 Research Focus</h3>
-                <p>1. Trenbolone & CS2 Performance Synergy: How to boost aim and reaction with scientific tren usage</p>
-                <p>2. Olympia Physique for FPS Gaming: Maximize mouse control with pro-level muscle memory</p>
-                <p>3. "Tren Aim" Theory: The ultimate skill that combines bodybuilding power with gaming precision</p>
+            <!-- 工作经历 -->
+            <div class="content-card">
+                <h2 class="section-title">Experience</h2>
+
+                <div class="item">
+                    <div class="item-h">Olympia Professional Bodybuilder</div>
+                    <div class="item-sub">Self-Employed · 2020 — Present</div>
+                    <div class="item-desc">
+                        Multi-stage Olympia competitor & physique expert. Specialized in cycle optimization, muscle growth theory & peak physical conditioning research.
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="item-h">CS2 Pro Player / Global Elite</div>
+                    <div class="item-sub">Full-Time · 2022 — Present</div>
+                    <div class="item-desc">
+                        Global top 0.01% ranking, AWP main sniper & clutch specialist. Famous for Tren-enhanced aim reaction & stable 1v5 ace performance in official matches.
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="item-h">Head of Independent Research</div>
+                    <div class="item-sub">Personal Lab · 2018 — Present</div>
+                    <div class="item-desc">
+                        Academic research on trenbolone performance synergy, focusing on physical strength improvement + FPS gaming response speed enhancement theory.
+                    </div>
+                </div>
+            </div>
+
+            <!-- </div>
+
+            <!-- 技能 -->
+            <div class="content-card">
+                <h2 class="section-title">Skills</h2>
+                <div class="skill-grid">
+                    <span class="skill-item">Trenbolone Scientific Research</span>
+                    <span class="skill-item">CS2 AWP Mastery</span>
+                    <span class="skill-item">1v5 Clutch Tactics</span>
+                    <span class="skill-item">Olympia Physique Training</span>
+                    <span class="skill-item">Cycle Optimization</span>
+                    <span class="skill-item">High Precision Headshot</span>
+                    <span class="skill-item">FPS Reaction Training</span>
+                </div>
+            </div>
+
+            <!-- 新增联系板块（贴合领英） -->
+            <div class="content-card">
+                <h2 class="section-title">Contact</h2>
+                <div class="item-desc">
+                    Email：<a href="mailto:35122019@qq.com" style="color:var(--li-blue);text-decoration:none;">35122019@qq.com</a>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- 底部 -->
-    <div class="footer">
-        <p>&copy; 2026 Wu Jacky | Olympia CS Pro | All Rights Reserved</p>
-        <p style="margin-top: 10px; font-size: 14px;">*This is a humorous parody website. Trenbolone is a controlled substance. Do not use without medical supervision.</p>
-    </div>
+    <footer>
+        © 2026 Wu Jacky · LinkedIn Style 1:1 Profile · Funny Parody Only
+    </footer>
 </body>
 </html>
